@@ -137,13 +137,12 @@
             android:textStyle="bold"
             android:layout_marginTop="28dp"/>
 
-        <TextView
-            android:id="@+id/txtKosong"
+        <LinearLayout
+            android:id="@+id/containerTransaksi"
             android:layout_width="match_parent"
-            android:layout_height="100dp"
-            android:gravity="center"
-            android:text="Belum ada transaksi"
-            android:textColor="@color/text_gray"/>
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="12dp"/>
 
         <Button
             android:id="@+id/btnTambah"

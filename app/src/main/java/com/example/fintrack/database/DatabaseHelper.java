@@ -34,11 +34,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private void salinDatabase() {
 
         File databaseFile = context.getDatabasePath(DATABASE_NAME);
-
         if (databaseFile.exists()) {
             return;
         }
-
         File folder = databaseFile.getParentFile();
 
         if (folder != null && !folder.exists()) {
@@ -152,20 +150,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public double totalPemasukan() {
 
         SQLiteDatabase db = getReadableDatabase();
-
         Cursor cursor = db.rawQuery(
                 "SELECT SUM(jumlah) FROM transaksi WHERE tipe = ?",
                 new String[]{"Pemasukan"}
         );
-
         double total = 0;
-
         if (cursor.moveToFirst() && !cursor.isNull(0)) {
             total = cursor.getDouble(0);
         }
-
         cursor.close();
-
         return total;
     }
 
