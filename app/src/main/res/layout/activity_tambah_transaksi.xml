@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tambah Transaksi"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_dark"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Catat pemasukan atau pengeluaranmu"
+            android:textColor="@color/text_gray"
+            android:layout_marginTop="5dp"/>
+
+        <!-- Judul -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nama Transaksi"
+            android:textStyle="bold"
+            android:layout_marginTop="25dp"/>
+
+        <EditText
+            android:id="@+id/edtJudul"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Contoh: Uang saku"
+            android:inputType="textCapSentences"
+            android:padding="12dp"
+            android:background="@drawable/bg_card"/>
+
+        <!-- Jumlah -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Jumlah Uang"
+            android:textStyle="bold"
+            android:layout_marginTop="18dp"/>
+
+        <EditText
+            android:id="@+id/edtJumlah"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Contoh: 50000"
+            android:inputType="numberDecimal"
+            android:padding="12dp"
+            android:background="@drawable/bg_card"/>
+
+        <!-- Tipe -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Jenis Transaksi"
+            android:textStyle="bold"
+            android:layout_marginTop="18dp"/>
+
+        <Spinner
+            android:id="@+id/spnTipe"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:background="@drawable/bg_card"/>
+
+        <!-- Kategori -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Kategori"
+            android:textStyle="bold"
+            android:layout_marginTop="18dp"/>
+
+        <Spinner
+            android:id="@+id/spnKategori"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:background="@drawable/bg_card"/>
+
+        <!-- Tanggal -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tanggal (YYYY-MM-DD)"
+            android:textStyle="bold"
+            android:layout_marginTop="18dp"/>
+
+        <EditText
+            android:id="@+id/edtTanggal"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="2026-12-22"
+            android:inputType="date"
+            android:padding="12dp"
+            android:background="@drawable/bg_card"/>
+
+        <!-- Catatan -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Catatan"
+            android:textStyle="bold"
+            android:layout_marginTop="18dp"/>
+
+        <EditText
+            android:id="@+id/edtCatatan"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:hint="Tambahkan catatan..."
+            android:gravity="top"
+            android:padding="12dp"
+            android:inputType="textMultiLine"
+            android:background="@drawable/bg_card"/>
+
+        <Button
+            android:id="@+id/btnSimpan"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="Simpan Transaksi"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/primary"
+            android:layout_marginTop="28dp"/>
+
+    </LinearLayout>
+
+</ScrollView>
