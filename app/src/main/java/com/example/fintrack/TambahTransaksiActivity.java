@@ -43,8 +43,8 @@ public class TambahTransaksiActivity extends AppCompatActivity {
 
         //pilihan jenis transaksi
         String[] tipe = {
-                "pemasukan",
-                "pengeluaran"
+                "Pemasukan",
+                "Pengeluaran"
         };
 
         ArrayAdapter<String> adapterTipe =

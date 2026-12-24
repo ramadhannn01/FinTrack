@@ -16,11 +16,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "fintrack.db";
     private static final int DATABASE_VERSION = 1;
-
     public static final String TABLE_TRANSAKSI = "transaksi";
-
     private final Context context;
-
     public DatabaseHelper(Context context) {
 
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -34,9 +31,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private void salinDatabase() {
 
         File databaseFile = context.getDatabasePath(DATABASE_NAME);
+
         if (databaseFile.exists()) {
             return;
         }
+
         File folder = databaseFile.getParentFile();
 
         if (folder != null && !folder.exists()) {
@@ -139,11 +138,49 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public Cursor tampilTransaksi() {
 
         SQLiteDatabase db = getReadableDatabase();
-
         return db.rawQuery(
                 "SELECT * FROM transaksi ORDER BY id DESC",
                 null
         );
+    }
+    //method editv transaksi
+    public boolean editTransaksi(
+            int id,
+            String judul,
+            double jumlah,
+            String kategori,
+            String tipe,
+            String tanggal,
+            String catatan) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+        values.put("judul", judul);
+        values.put("jumlah", jumlah);
+        values.put("kategori", kategori);
+        values.put("tipe", tipe);
+        values.put("tanggal", tanggal);
+        values.put("catatan", catatan);
+
+        int hasil = db.update(
+                "transaksi",
+                values,
+                "id = ?",
+                new String[]{String.valueOf(id)}
+        );
+
+        return hasil > 0;
+    }
+    // method hapus transaksi
+    public boolean hapusTransaksi(int id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        int hasil = db.delete(
+                "transaksi",
+                "id = ?",
+                new String[]{String.valueOf(id)}
+        );
+        return hasil > 0;
     }
 
     // Total pemasukan
@@ -166,27 +203,20 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public double totalPengeluaran() {
 
         SQLiteDatabase db = getReadableDatabase();
-
         Cursor cursor = db.rawQuery(
                 "SELECT SUM(jumlah) FROM transaksi WHERE tipe = ?",
                 new String[]{"Pengeluaran"}
         );
-
         double total = 0;
-
         if (cursor.moveToFirst() && !cursor.isNull(0)) {
             total = cursor.getDouble(0);
         }
-
         cursor.close();
-
         return total;
     }
 
     // Total saldo
     public double totalSaldo() {
-
         return totalPemasukan() - totalPengeluaran();
     }
 }
-

@@ -3,7 +3,8 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background">
+    android:background="#F4F7FC"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -11,49 +12,75 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Header -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="FinTrack"
-            android:textColor="@color/primary"
-            android:textSize="26sp"
-            android:textStyle="bold"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Kelola keuanganmu dengan mudah"
-            android:textColor="@color/text_gray"
-            android:textSize="14sp"
-            android:layout_marginTop="4dp"/>
-
-        <!-- Saldo -->
+        <!-- HEADER -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="170dp"
-            android:orientation="vertical"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:padding="20dp"
-            android:layout_marginTop="24dp"
-            android:background="@drawable/bg_saldo">
+            android:layout_marginBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="FinTrack"
+                    android:textColor="#2563EB"
+                    android:textSize="26sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Kelola keuanganmu dengan mudah"
+                    android:textColor="#64748B"
+                    android:textSize="12sp"
+                    android:layout_marginTop="3dp"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:gravity="center"
+                android:text="FT"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:background="#2563EB"/>
+
+        </LinearLayout>
+
+        <!-- KARTU SALDO -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="22dp"
+            android:background="#2563EB"
+            android:layout_marginBottom="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Total Saldo"
-                android:textColor="@color/white"
-                android:textSize="15sp"/>
+                android:textColor="#DBEAFE"
+                android:textSize="14sp"/>
 
             <TextView
                 android:id="@+id/txtSaldo"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Rp 0"
-                android:textColor="@color/white"
+                android:text="Rp0"
+                android:textColor="#FFFFFF"
                 android:textSize="30sp"
                 android:textStyle="bold"
-                android:layout_marginTop="12dp"/>
+                android:layout_marginTop="10dp"/>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -62,96 +89,128 @@
                 android:textColor="#DBEAFE"
                 android:textSize="12sp"
                 android:layout_marginTop="8dp"/>
+
         </LinearLayout>
 
-        <!-- Ringkasan -->
+        <!-- RINGKASAN PEMASUKAN DAN PENGELUARAN -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginTop="20dp">
+            android:weightSum="2"
+            android:layout_marginBottom="24dp">
 
+            <!-- PEMASUKAN -->
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="110dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical"
                 android:padding="14dp"
-                android:background="@drawable/bg_card">
+                android:background="#FFFFFF"
+                android:layout_marginEnd="7dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Pemasukan"
-                    android:textColor="@color/income"/>
+                    android:textColor="#64748B"
+                    android:textSize="13sp"/>
 
                 <TextView
                     android:id="@+id/txtPemasukan"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Rp 0"
-                    android:textColor="@color/text_dark"
+                    android:text="Rp0"
+                    android:textColor="#16A34A"
+                    android:textSize="17sp"
                     android:textStyle="bold"
-                    android:textSize="18sp"
-                    android:layout_marginTop="12dp"/>
+                    android:layout_marginTop="10dp"/>
+
             </LinearLayout>
 
-            <Space
-                android:layout_width="12dp"
-                android:layout_height="1dp"/>
-
+            <!-- PENGELUARAN -->
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="110dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical"
                 android:padding="14dp"
-                android:background="@drawable/bg_card">
+                android:background="#FFFFFF"
+                android:layout_marginStart="7dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Pengeluaran"
-                    android:textColor="@color/expense"/>
+                    android:textColor="#64748B"
+                    android:textSize="13sp"/>
 
                 <TextView
                     android:id="@+id/txtPengeluaran"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Rp 0"
-                    android:textColor="@color/text_dark"
+                    android:text="Rp0"
+                    android:textColor="#DC2626"
+                    android:textSize="17sp"
                     android:textStyle="bold"
-                    android:textSize="18sp"
-                    android:layout_marginTop="12dp"/>
+                    android:layout_marginTop="10dp"/>
+
             </LinearLayout>
 
         </LinearLayout>
 
-        <!-- Transaksi -->
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- HEADER RIWAYAT -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Transaksi Terbaru"
-            android:textColor="@color/text_dark"
-            android:textSize="19sp"
-            android:textStyle="bold"
-            android:layout_marginTop="28dp"/>
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="14dp">
 
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Riwayat Transaksi"
+                android:textColor="#1E293B"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+
+        <!-- PESAN JIKA TRANSAKSI KOSONG -->
+        <TextView
+            android:id="@+id/txtKosong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Belum ada transaksi"
+            android:textColor="#64748B"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:padding="25dp"
+            android:visibility="gone"/>
+
+        <!-- CONTAINER RIWAYAT TRANSAKSI -->
         <LinearLayout
             android:id="@+id/containerTransaksi"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginTop="12dp"/>
+            android:orientation="vertical"/>
 
+        <!-- TOMBOL TAMBAH -->
         <Button
             android:id="@+id/btnTambah"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:text="+ Tambah Transaksi"
-            android:textColor="@color/white"
-            android:backgroundTint="@color/primary"
-            android:layout_marginTop="20dp"/>
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2563EB"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="20dp"/>
 
     </LinearLayout>
+
 </ScrollView>
