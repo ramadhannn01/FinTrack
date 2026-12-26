@@ -4,36 +4,42 @@ package com.example.fintrack;
 import android.content.Intent;
 import android.database.Cursor;
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.fintrack.database.DatabaseHelper;
 
 import java.text.NumberFormat;
+import java.util.ArrayList;
 import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
-    TextView txtSaldo, txtPemasukan, txtPengeluaran, txtKosong;
-
-    LinearLayout containerTransaksi;
+    TextView txtSaldo;
+    TextView txtPemasukan;
+    TextView txtPengeluaran;
+    TextView txtKosong;
 
     Button btnTambah;
 
+    RecyclerView recyclerTransaksi;
+
     DatabaseHelper databaseHelper;
+
+    ArrayList<Transaksi> daftarTransaksi;
+    TransaksiAdapter transaksiAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // Inisialisasi database
         databaseHelper = new DatabaseHelper(this);
 
         // Inisialisasi komponen
@@ -42,12 +48,25 @@ public class MainActivity extends AppCompatActivity {
         txtPengeluaran = findViewById(R.id.txtPengeluaran);
         txtKosong = findViewById(R.id.txtKosong);
 
-        containerTransaksi = findViewById(R.id.containerTransaksi);
-
         btnTambah = findViewById(R.id.btnTambah);
 
-        // Tombol tambah transaksi
+        recyclerTransaksi = findViewById(
+                R.id.recyclerTransaksi
+        );
+
+        // Mengatur RecyclerView
+        recyclerTransaksi.setLayoutManager(
+                new LinearLayoutManager(this)
+        );
+
+        recyclerTransaksi.setNestedScrollingEnabled(false);
+
+        // Inisialisasi daftar transaksi
+        daftarTransaksi = new ArrayList<>();
+
+        // Membuka halaman tambah transaksi
         btnTambah.setOnClickListener(v -> {
+
             Intent intent = new Intent(
                     MainActivity.this,
                     TambahTransaksiActivity.class
@@ -56,186 +75,120 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        tampilSaldo();
-        tampilTransaksi();
+        // Menampilkan data
+        refreshDashboard();
     }
 
-    // Memperbarui dashboard ketika kembali dari halaman lain
+    // Memperbarui dashboard saat kembali ke halaman utama
     @Override
     protected void onResume() {
         super.onResume();
 
         if (databaseHelper != null) {
-            tampilSaldo();
-            tampilTransaksi();
+            refreshDashboard();
         }
     }
 
-    // Menghitung saldo dan total transaksi
+    // Memperbarui semua komponen dashboard
+    public void refreshDashboard() {
+        tampilSaldo();
+        tampilTransaksi();
+    }
+
+    // Menghitung saldo
     private void tampilSaldo() {
 
         double pemasukan = databaseHelper.totalPemasukan();
         double pengeluaran = databaseHelper.totalPengeluaran();
+
         double saldo = pemasukan - pengeluaran;
 
         txtSaldo.setText(formatRupiah(saldo));
+
         txtPemasukan.setText(formatRupiah(pemasukan));
+
         txtPengeluaran.setText(formatRupiah(pengeluaran));
     }
 
-    // Menampilkan seluruh transaksi
+    // Mengambil transaksi dari SQLite dan memasukkannya ke RecyclerView
     private void tampilTransaksi() {
 
-        containerTransaksi.removeAllViews();
+        daftarTransaksi.clear();
 
         Cursor cursor = databaseHelper.tampilTransaksi();
 
-        if (cursor == null) {
-            txtKosong.setVisibility(View.VISIBLE);
-            return;
-        }
+        if (cursor != null) {
 
-        if (cursor.getCount() == 0) {
-            txtKosong.setVisibility(View.VISIBLE);
-            cursor.close();
-            return;
-        }
+            try {
 
-        txtKosong.setVisibility(View.GONE);
+                while (cursor.moveToNext()) {
 
-        LayoutInflater inflater = LayoutInflater.from(this);
+                    int id = cursor.getInt(
+                            cursor.getColumnIndexOrThrow("id")
+                    );
 
-        while (cursor.moveToNext()) {
+                    String judul = cursor.getString(
+                            cursor.getColumnIndexOrThrow("judul")
+                    );
 
-            int id = cursor.getInt(
-                    cursor.getColumnIndexOrThrow("id")
-            );
+                    double jumlah = cursor.getDouble(
+                            cursor.getColumnIndexOrThrow("jumlah")
+                    );
 
-            String judul = cursor.getString(
-                    cursor.getColumnIndexOrThrow("judul")
-            );
+                    String kategori = cursor.getString(
+                            cursor.getColumnIndexOrThrow("kategori")
+                    );
 
-            double jumlah = cursor.getDouble(
-                    cursor.getColumnIndexOrThrow("jumlah")
-            );
+                    String tipe = cursor.getString(
+                            cursor.getColumnIndexOrThrow("tipe")
+                    );
 
-            String kategori = cursor.getString(
-                    cursor.getColumnIndexOrThrow("kategori")
-            );
+                    String tanggal = cursor.getString(
+                            cursor.getColumnIndexOrThrow("tanggal")
+                    );
 
-            String tipe = cursor.getString(
-                    cursor.getColumnIndexOrThrow("tipe")
-            );
+                    String catatan = cursor.getString(
+                            cursor.getColumnIndexOrThrow("catatan")
+                    );
 
-            String tanggal = cursor.getString(
-                    cursor.getColumnIndexOrThrow("tanggal")
-            );
+                    Transaksi transaksi = new Transaksi(
+                            id,
+                            judul,
+                            jumlah,
+                            kategori,
+                            tipe,
+                            tanggal,
+                            catatan
+                    );
 
-            // Membuat item transaksi
-            View item = inflater.inflate(
-                    R.layout.item_transaksi,
-                    containerTransaksi,
-                    false
-            );
+                    daftarTransaksi.add(transaksi);
+                }
 
-            TextView txtJudul = item.findViewById(
-                    R.id.txtJudulTransaksi
-            );
-
-            TextView txtKategori = item.findViewById(
-                    R.id.txtKategoriTransaksi
-            );
-
-            TextView txtTanggal = item.findViewById(
-                    R.id.txtTanggalTransaksi
-            );
-
-            TextView txtJumlah = item.findViewById(
-                    R.id.txtJumlahTransaksi
-            );
-
-            Button btnEdit = item.findViewById(
-                    R.id.btnEditTransaksi
-            );
-
-            Button btnHapus = item.findViewById(
-                    R.id.btnHapusTransaksi
-            );
-
-            // Mengisi data transaksi
-            txtJudul.setText(judul);
-            txtKategori.setText(kategori);
-            txtTanggal.setText(tanggal);
-
-            boolean pemasukan = tipe != null
-                    && tipe.trim().equalsIgnoreCase("Pemasukan");
-
-            if (pemasukan) {
-                txtJumlah.setText("+ " + formatRupiah(jumlah));
-                txtJumlah.setTextColor(
-                        getResources().getColor(R.color.income)
-                );
-            } else {
-                txtJumlah.setText("- " + formatRupiah(jumlah));
-                txtJumlah.setTextColor(
-                        getResources().getColor(R.color.expense)
-                );
+            } finally {
+                cursor.close();
             }
-
-            // Tombol edit transaksi
-            btnEdit.setOnClickListener(v -> {
-
-                Intent intent = new Intent(
-                        MainActivity.this,
-                        EditTransaksiActivity.class
-                );
-
-                intent.putExtra("id", id);
-
-                startActivity(intent);
-            });
-
-            // Tombol hapus transaksi
-            btnHapus.setOnClickListener(v -> {
-
-                new AlertDialog.Builder(MainActivity.this)
-                        .setTitle("Hapus Transaksi")
-                        .setMessage(
-                                "Apakah kamu yakin ingin menghapus transaksi ini?"
-                        )
-                        .setPositiveButton("Hapus", (dialog, which) -> {
-
-                            boolean berhasil =
-                                    databaseHelper.hapusTransaksi(id);
-
-                            if (berhasil) {
-
-                                Toast.makeText(
-                                        MainActivity.this,
-                                        "Transaksi berhasil dihapus",
-                                        Toast.LENGTH_SHORT
-                                ).show();
-
-                                tampilSaldo();
-                                tampilTransaksi();
-
-                            } else {
-
-                                Toast.makeText(
-                                        MainActivity.this,
-                                        "Gagal menghapus transaksi",
-                                        Toast.LENGTH_SHORT
-                                ).show();
-                            }
-                        })
-                        .setNegativeButton("Batal", null)
-                        .show();
-            });
-
-            containerTransaksi.addView(item);
         }
 
-        cursor.close();
+        // Menampilkan pesan jika transaksi kosong
+        if (daftarTransaksi.isEmpty()) {
+
+            txtKosong.setVisibility(View.VISIBLE);
+            recyclerTransaksi.setVisibility(View.GONE);
+
+        } else {
+
+            txtKosong.setVisibility(View.GONE);
+            recyclerTransaksi.setVisibility(View.VISIBLE);
+        }
+
+        // Menghubungkan data dengan adapter
+        transaksiAdapter = new TransaksiAdapter(
+                this,
+                daftarTransaksi,
+                databaseHelper
+        );
+
+        recyclerTransaksi.setAdapter(transaksiAdapter);
     }
 
     // Format mata uang Rupiah

@@ -192,11 +192,15 @@
             android:visibility="gone"/>
 
         <!-- CONTAINER RIWAYAT TRANSAKSI -->
-        <LinearLayout
-            android:id="@+id/containerTransaksi"
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerTransaksi"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"/>
+            android:nestedScrollingEnabled="false"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp"/>
+
 
         <!-- TOMBOL TAMBAH -->
         <Button
